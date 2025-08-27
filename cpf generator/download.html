@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Download Certidão PDF</title>
+</head>
+<body>
+  <h1>Baixar Certidão PDF</h1>
+
+  <!-- Standard download link -->
+  <a id="directDownload" 
+     href="https://ww1.receita.fazenda.df.gov.br/WPI/api/Report/token/CertidaoDoUsuario_PF_PJ/pdf?P_Identificador=1&P_Argumento_Pesquisa=26700009677&P_Tipo_Certidao=1&P_Finalidade_Certidao=21&P_Area_Solicitacao=1&...TRUNCATED_FOR_BREVITY..."
+     download="certidao.pdf" 
+     target="_blank">
+    📄 Tentar Baixar Certidão (Link Direto)
+  </a>
+
+  <br><br>
+
+  <!-- Button fallback with fetch and Blob -->
+  <button onclick="downloadPDF()">⬇️ Baixar Certidão com JavaScript</button>
+
+  <script>
+    async function downloadPDF() {
+      const url = "https://ww1.receita.fazenda.df.gov.br/WPI/api/Report/token/CertidaoDoUsuario_PF_PJ/pdf?P_Identificador=1&P_Argumento_Pesquisa=26700009677&P_Tipo_Certidao=1&P_Finalidade_Certidao=21&P_Area_Solicitacao=1&...TRUNCATED_FOR_BREVITY...";
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+        });
+
+        if (!response.ok) throw new Error("Erro ao baixar PDF");
+
+        const blob = await response.blob();
+        const blobURL = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = blobURL;
+        a.download = 'certidao.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(blobURL);
+      } catch (error) {
+        alert('Erro ao baixar a certidão. Verifique se o link ainda está válido.');
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
